@@ -4,5 +4,3 @@
 
 resource_agents_distro_packages:
   - resource-agents
-
-resource_agents_distro_sle_ha_regcode: ""

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+---
+minor_changes:
+  - >-
+    resource_agents_distro - the role enables the distribution High Availability repository
+    through the ``linbit.common.ha_repo`` role, which enables the Red Hat Enterprise Linux
+    repository for the node's architecture instead of always ``x86_64``.
+breaking_changes:
+  - >-
+    resource_agents_distro - ``resource_agents_distro_sle_ha_regcode`` is removed. Set
+    ``ha_repo_sle_ha_regcode`` of the ``linbit.common.ha_repo`` role instead.
