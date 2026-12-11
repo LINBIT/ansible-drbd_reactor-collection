@@ -16,8 +16,8 @@ tags:
   - ha
 dependencies:
   community.general: '>=11.0.0'
-  linbit.common: '>=0.9.9'
-  linbit.drbd: '*'
+  linbit.common: '>=0.9.11'
+  linbit.drbd: '>=0.9.10'
 repository: https://github.com/LINBIT/ansible-drbd_reactor-collection
 documentation: https://github.com/LINBIT/ansible-drbd_reactor-collection
 homepage: https://linbit.com
