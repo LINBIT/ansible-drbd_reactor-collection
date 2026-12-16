@@ -7,3 +7,10 @@ scst_install_build_packages:
   - perl-ExtUtils-MakeMaker
   - rpm-build
   - dkms
+
+# UEK kernels are built with a newer gcc than the EL default, whose flags the system gcc refuses
+_scst_gcc_toolset: >-
+  {{ ('gcc-toolset-' ~ _scst_kernel_gcc.stdout)
+     if (_scst_kernel_gcc.stdout | default('0') | int)
+        > (_scst_system_gcc.stdout | default('0') | split('.') | first | int)
+     else '' }}

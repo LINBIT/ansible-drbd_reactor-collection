@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+---
+bugfixes:
+  - scst_install - on Oracle Linux with the Unbreakable Enterprise Kernel (UEK), the SCST build
+    failed with "gcc - error - unrecognized command-line option", because UEK is built with a newer
+    gcc than the system default, gcc 11 for UEK R7 on Oracle Linux 8 and gcc 14 for UEK R8 on
+    Oracle Linux 9. The role now installs the matching GCC toolset and builds the SCST RPMs and the
+    SCST DKMS modules with it.

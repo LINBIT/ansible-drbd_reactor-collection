@@ -22,9 +22,41 @@
   until: _scst_build_packages is succeeded
   retries: 3
 
+- name: Read the compilers of the running kernel and the system
+  when: not (ansible_check_mode and (_scst_kernel_headers is changed or _scst_build_packages is skipped or _scst_build_packages is changed))
+  block:
+    - name: Read the gcc major version the running kernel was built with
+      ansible.builtin.command:
+        cmd: grep -oP 'gcc \(GCC\) \K[0-9]+' /lib/modules/{{ ansible_facts['kernel'] }}/build/include/generated/compile.h
+      register: _scst_kernel_gcc
+      changed_when: false
+      check_mode: false
+
+    - name: Read the system gcc version
+      ansible.builtin.command:
+        cmd: gcc -dumpversion
+      register: _scst_system_gcc
+      changed_when: false
+      check_mode: false
+
+- name: Install the GCC toolset of the running kernel (DNF)
+  ansible.builtin.dnf:
+    name:
+      - "{{ _scst_gcc_toolset }}-gcc"
+      - "{{ _scst_gcc_toolset }}-binutils"
+    state: present
+  when: _scst_gcc_toolset | length > 0
+  register: _scst_gcc_toolset_install
+  until: _scst_gcc_toolset_install is succeeded
+  retries: 3
+
 - name: Compile SCST RPMs
   ansible.builtin.command:
-    cmd: make -j{{ ansible_facts['processor_vcpus'] }} rpm-dkms
+    cmd: >-
+      {% if _scst_gcc_toolset | length > 0 %}
+        scl enable {{ _scst_gcc_toolset }} --
+      {% endif %}
+      make -j{{ ansible_facts['processor_vcpus'] }} rpm-dkms
     chdir: /tmp/scst
     creates: "{{ _scst_rpm_dir }}/scst-dkms-*.rpm"
   when: not (ansible_check_mode and (_scst_unpack is skipped or _scst_unpack is changed))
@@ -48,3 +80,10 @@
     cmd: dnf install -y {{ _scst_rpm_dir }}/scst*.rpm
   register: _scst_rpm_install
   changed_when: "'Nothing to do' not in _scst_rpm_install.stdout"
+
+# The scst-dkms %post builds with the system gcc, as rpm resets PATH for scriptlets
+- name: Build the SCST DKMS modules with the GCC toolset of the running kernel
+  ansible.builtin.command:
+    cmd: scl enable {{ _scst_gcc_toolset }} -- dkms autoinstall
+    creates: /lib/modules/{{ ansible_facts['kernel'] }}/extra/scst.ko*
+  when: _scst_gcc_toolset | length > 0
