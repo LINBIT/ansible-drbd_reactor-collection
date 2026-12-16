@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+---
+minor_changes:
+  - >-
+    ganesha_install, resource_agents_upstream, scst_install - task names end in the systems
+    the task runs on: ``(EL)`` for the Enterprise Linux family, instead of ``(RedHat)`` and
+    ``(RHEL)``, and ``(Debian)`` instead of ``(Debian family)``. A ``--start-at-task`` run
+    needs the new names.
+  - >-
+    scst_install - one task, ``Install EPEL (DNF)``, installs the EPEL release package of
+    each distribution, ``oracle-epel-release-el*`` on Oracle Linux and ``epel-release``
+    elsewhere.

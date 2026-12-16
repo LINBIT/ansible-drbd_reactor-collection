@@ -84,7 +84,7 @@
             - "{{ role_path }}/vars"
           skip: true
 
-    - name: Build and install SCST (RHEL)
+    - name: Build and install SCST (EL)
       ansible.builtin.include_tasks: install-redhat.yml
       when: ansible_facts['os_family'] | lower == 'redhat'
 
