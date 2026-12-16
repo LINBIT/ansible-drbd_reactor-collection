@@ -26,12 +26,12 @@
   ansible.builtin.command:
     cmd: make -j{{ ansible_facts['processor_vcpus'] }} rpm-dkms
     chdir: /tmp/scst
-    creates: /usr/src/packages/RPMS/x86_64/scst-dkms-*.rpm
+    creates: "{{ _scst_rpm_dir }}/scst-dkms-*.rpm"
   when: not (ansible_check_mode and (_scst_unpack is skipped or _scst_unpack is changed))
 
 - name: Find SCST debug RPMs
   ansible.builtin.find:
-    paths: /usr/src/packages/RPMS/x86_64
+    paths: "{{ _scst_rpm_dir }}"
     patterns: '*debug*'
   register: _scst_debug_rpms
 
@@ -45,6 +45,6 @@
 
 - name: Install SCST RPMs
   ansible.builtin.shell:
-    cmd: dnf install -y /usr/src/packages/RPMS/x86_64/scst*.rpm
+    cmd: dnf install -y {{ _scst_rpm_dir }}/scst*.rpm
   register: _scst_rpm_install
   changed_when: "'Nothing to do' not in _scst_rpm_install.stdout"

@@ -89,7 +89,7 @@
 
     - name: Find stale SCST RPMs from the failed build
       ansible.builtin.find:
-        paths: /usr/src/packages/RPMS/x86_64
+        paths: "{{ _scst_rpm_dir }}"
         patterns: 'scst*.rpm'
       register: _scst_stale_rpms
       when: ansible_facts['os_family'] | lower == 'redhat'

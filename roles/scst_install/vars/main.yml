@@ -5,3 +5,6 @@ scst_install_cache: /tmp/linbit-scst
 
 scst_install_github_repo: SCST-project/scst
 scst_install_github_latest: "https://github.com/{{ scst_install_github_repo }}/releases/latest"
+
+# SCST builds its RPMs as root in /usr/src/packages, and rpmbuild sorts them into RPMS/<arch>
+_scst_rpm_dir: "/usr/src/packages/RPMS/{{ ansible_facts['architecture'] }}"

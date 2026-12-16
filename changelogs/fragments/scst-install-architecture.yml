@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+---
+bugfixes:
+  - scst_install - on the Enterprise Linux family, the role looked for the RPMs it builds only in
+    ``/usr/src/packages/RPMS/x86_64``, so on any other architecture, such as ``aarch64``, it failed
+    to install them. It now looks in the directory of the node's architecture.
