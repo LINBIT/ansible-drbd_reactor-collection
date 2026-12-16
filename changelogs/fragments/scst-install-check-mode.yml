@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+---
+bugfixes:
+  - scst_install - check mode failed on a node without SCST with "Could not find or access
+    '/tmp/linbit-scst/<version>.tar.gz' on the Ansible Controller", because the source archive
+    that a real run fetches to the control node was not there to unpack. Check mode now skips the
+    steps that need the unpacked source, the EPEL build prerequisites on a node without EPEL, and
+    the kernel module and iscsi-scst service steps that need the packages it only simulated.

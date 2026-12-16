@@ -5,11 +5,11 @@
 - name: Check if SCST kernel module is already loaded
   ansible.builtin.stat:
     path: /sys/module/scst
-  register: scst_module
+  register: _scst_module
 
 - name: Set SCST install flag
   ansible.builtin.set_fact:
-    _scst_needs_install: "{{ not scst_module.stat.exists }}"
+    _scst_needs_install: "{{ not _scst_module.stat.exists }}"
 
 - name: Select SCST fetch host and overall need
   ansible.builtin.set_fact:
@@ -114,6 +114,7 @@
     name: "{{ item }}"
     persistent: present
     state: present
+  when: not (ansible_check_mode and _scst_needs_install | bool)
   loop:
     - scst
     - iscsi-scst
@@ -146,3 +147,4 @@
     daemon_reload: true
     state: started
     enabled: true
+  when: not (ansible_check_mode and _scst_needs_install | bool)
