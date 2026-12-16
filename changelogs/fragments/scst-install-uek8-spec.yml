@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+---
+bugfixes:
+  - scst_install - on Oracle Linux 9 with UEK R8, the SCST RPM build failed with "Failed build
+    dependencies - kernel-uek-modules-core-devel is needed by scst-dkms", a package UEK R8 does
+    not have, because the SCST DKMS spec takes the name from the kernel-uek-modules-core package.
+    The role now makes the spec require kernel-uek-devel for UEK R8 as it does for UEK R7.

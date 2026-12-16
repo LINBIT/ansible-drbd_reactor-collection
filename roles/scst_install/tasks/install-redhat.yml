@@ -50,6 +50,16 @@
   until: _scst_gcc_toolset_install is succeeded
   retries: 3
 
+# scst-dkms.spec.in names kernel-uek-modules-core-devel, which UEK 8 does not have
+- name: Require kernel-uek-devel for UEK 8 in the SCST DKMS spec
+  ansible.builtin.replace:
+    path: /tmp/scst/scst-dkms.spec.in
+    regexp: '= kernel-uek-core ]'
+    replace: '= kernel-uek-core -o %{kernel_rpm} = kernel-uek-modules-core ]'
+  when:
+    - ansible_facts | linbit.common.is_uek
+    - not (ansible_check_mode and (_scst_unpack is skipped or _scst_unpack is changed))
+
 - name: Compile SCST RPMs
   ansible.builtin.command:
     cmd: >-
