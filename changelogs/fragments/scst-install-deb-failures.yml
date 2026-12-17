@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+---
+bugfixes:
+  - >-
+    scst_install - installs the four SCST ``.deb`` packages in one ``apt-get install`` call, so a
+    failed install of any of them now fails the task, and a rerun with the same build installed
+    reports no change. Only the exit code of the last of four separate ``dpkg -i`` calls counted
+    before, so a failed ``iscsi-scst``, ``scstadmin`` or ``scst-dev`` install went unnoticed.

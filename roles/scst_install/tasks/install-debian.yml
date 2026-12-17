@@ -22,12 +22,16 @@
     creates: /tmp/scst/dpkg/scst-dkms_*.deb
   when: not (ansible_check_mode and (_scst_unpack is skipped or _scst_unpack is changed))
 
-- name: Install SCST .deb packages
-  ansible.builtin.shell:
-    cmd: |
-      dpkg -i /tmp/scst/dpkg/iscsi-scst_*.deb
-      dpkg -i /tmp/scst/dpkg/scstadmin_*.deb
-      dpkg -i /tmp/scst/dpkg/scst-dev_*.deb
-      dpkg -i /tmp/scst/dpkg/scst-dkms_*.deb
+# The apt module installs one .deb file per call and takes no globs
+- name: Install SCST .deb packages # noqa: command-instead-of-module
+  ansible.builtin.shell: >-
+    apt-get install -y
+    /tmp/scst/dpkg/iscsi-scst_*.deb
+    /tmp/scst/dpkg/scstadmin_*.deb
+    /tmp/scst/dpkg/scst-dev_*.deb
+    /tmp/scst/dpkg/scst-dkms_*.deb
+  environment:
+    DEBIAN_FRONTEND: noninteractive
+    LC_ALL: C
   register: _scst_deb_install
-  changed_when: "'already installed' not in _scst_deb_install.stderr"
+  changed_when: _scst_deb_install.stdout is not search('^0 upgraded, 0 newly installed, 0 to remove', multiline=True)
