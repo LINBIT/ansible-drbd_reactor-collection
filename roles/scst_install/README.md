@@ -8,6 +8,7 @@ Compile and install the [SCST](https://github.com/SCST-project/scst) iSCSI targe
 - One node that needs SCST is elected as the fetch host; it clones the SCST repository once.
 - The source archive is cached on the Ansible control node at `/tmp/linbit-scst/<version>.tar.gz`, then distributed to the remaining nodes, avoiding repeated GitHub clones in larger clusters.
 - Each node builds and installs SCST packages with DKMS, so the module survives kernel updates.
+- On a kernel built with a newer `gcc` than the system one, the role installs the matching GCC toolset and has DKMS use it for every build, through `/etc/dkms/framework.conf.d/gcc-toolset.conf` and the `/etc/dkms/gcc-toolset.sh` build environment, so the rebuild after a kernel update works too. This applies to UEK on Oracle Linux 8 and 9. Oracle Linux 10 builds UEK with its system `gcc`, so the role writes neither file there.
 - The `scst`, `iscsi-scst`, and `scst_vdisk` kernel modules are loaded persistently, and an `iscsi-scst.service` unit is created, started, and enabled.
 
 ## Requirements

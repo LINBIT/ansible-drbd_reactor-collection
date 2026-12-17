@@ -85,6 +85,29 @@
   loop_control:
     label: "{{ item.path }}"
 
+- name: Configure DKMS to build with the GCC toolset of each kernel
+  when: _scst_gcc_toolset | length > 0
+  block:
+    - name: Install the DKMS build environment script
+      ansible.builtin.copy:
+        src: dkms-gcc-toolset.sh
+        dest: /etc/dkms/gcc-toolset.sh
+        mode: '0644'
+
+    - name: Create the DKMS framework drop-in directory
+      ansible.builtin.file:
+        path: /etc/dkms/framework.conf.d
+        state: directory
+        mode: '0755'
+
+    - name: Point DKMS at the build environment script
+      ansible.builtin.copy:
+        content: |
+          # Managed by Ansible
+          build_environment="/etc/dkms/gcc-toolset.sh"
+        dest: /etc/dkms/framework.conf.d/gcc-toolset.conf
+        mode: '0644'
+
 - name: Install SCST RPMs
   ansible.builtin.shell:
     cmd: dnf install -y {{ _scst_rpm_dir }}/scst*.rpm
