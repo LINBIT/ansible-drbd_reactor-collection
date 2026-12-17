@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+---
+minor_changes:
+  - >-
+    resource_agents_distro - on the Debian family, the role refreshes the APT cache before it
+    installs the resource agents only when the cache is older than a day, as DNF does with
+    expired metadata.
+    Before, it refreshed the cache on every run.

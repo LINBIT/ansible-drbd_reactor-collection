@@ -5,7 +5,7 @@
     name: "{{ resource_agents_distro_packages }}"
     state: present
     install_recommends: false
-    update_cache: true
+    cache_valid_time: 86400
   register: _resource_agents_distro_install
   until: _resource_agents_distro_install is succeeded
   retries: 3
