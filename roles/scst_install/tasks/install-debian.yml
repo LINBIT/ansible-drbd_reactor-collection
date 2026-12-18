@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: MIT
 ---
 - name: Install SCST build prerequisites (Debian)
-  ansible.builtin.package:
+  ansible.builtin.apt:
     name: "{{ scst_install_build_packages }}"
     state: present
+    cache_valid_time: 86400
   register: _scst_build_packages
   until: _scst_build_packages is succeeded
   retries: 3

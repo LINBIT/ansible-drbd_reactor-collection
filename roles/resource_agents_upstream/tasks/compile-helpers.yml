@@ -6,6 +6,7 @@
   ansible.builtin.package:
     name: gcc
     state: present
+    cache_valid_time: "{{ 86400 if ansible_facts['os_family'] | lower == 'debian' else omit }}"
   register: _ra_gcc_install
   until: _ra_gcc_install is succeeded
   retries: 3

@@ -51,6 +51,7 @@
       ansible.builtin.package:
         name: tar
         state: present
+        cache_valid_time: "{{ 86400 if ansible_facts['os_family'] | lower == 'debian' else omit }}"
       register: _scst_tar_install
       until: _scst_tar_install is succeeded
       retries: 3
@@ -66,6 +67,7 @@
       ansible.builtin.package:
         name: "{{ ansible_facts | linbit.common.dkms_kernel_headers }}"
         state: present
+        cache_valid_time: "{{ 86400 if ansible_facts['os_family'] | lower == 'debian' else omit }}"
       register: _scst_kernel_headers
       until: _scst_kernel_headers is succeeded
       retries: 3

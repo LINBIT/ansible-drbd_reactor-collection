@@ -40,6 +40,7 @@
   ansible.builtin.package:
     name: "{{ ganesha_install_packages }}"
     state: "{{ ganesha_install_package_state }}"
+    cache_valid_time: "{{ 86400 if ansible_facts['os_family'] | lower == 'debian' else omit }}"
   register: _ganesha_install_packages
   until: _ganesha_install_packages is succeeded
   retries: 3

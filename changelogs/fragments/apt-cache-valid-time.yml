@@ -2,7 +2,8 @@
 ---
 minor_changes:
   - >-
-    resource_agents_distro - on the Debian family, the role refreshes the APT cache before it
-    installs the resource agents only when the cache is older than a day, as DNF does with
-    expired metadata.
-    Before, it refreshed the cache on every run.
+    ganesha_install, reactor_install, resource_agents_distro, resource_agents_upstream, scst_install -
+    on the Debian family, the package installs refresh the APT cache first when it is older than a day,
+    as DNF does with expired metadata.
+    Before, ``resource_agents_distro`` refreshed the cache on every run, and the other roles used
+    whatever package lists the node had, which on a new image can be empty or months old.
